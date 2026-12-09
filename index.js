@@ -4,9 +4,9 @@ const {
   generateGraphqlOperation,
   assertSameVersion,
 } = require('genql-runtime')
-var typeMap = linkTypeMap(require('./types.json'))
+var typeMap = linkTypeMap(require('./types.cjs'))
 
-var version = '1.1.27'
+var version = '2.0.3'
 assertSameVersion(version)
 
 module.exports.version = version

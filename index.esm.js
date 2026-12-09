@@ -4,10 +4,11 @@ import {
   generateGraphqlOperation,
   assertSameVersion,
 } from 'genql-runtime'
-var typeMap = linkTypeMap(require('./types.json'))
+import types from './types.esm'
+var typeMap = linkTypeMap(types)
 export * from './guards.esm'
 
-export var version = '1.1.27'
+export var version = '2.0.3'
 assertSameVersion(version)
 
 export var createClient = function(options) {

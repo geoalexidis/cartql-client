@@ -1,11 +1,12 @@
 {
   "name": "@geoalexidis/cartql-client",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Typescript Client for CartQL",
   "scripts": {
     "run-gql": "genql --endpoint https://api.cartql.com/ --output ./generated || cp ./generated ./.",
-    "copy": "cp ./generated/. . -r",
-    "build": "npm run run-gql && npm run copy"
+    "copy": "cp -R ./generated/. .",
+    "build": "npm run run-gql && npm run copy",
+    "postinstall": "patch-package"
   },
   "repository": {
     "type": "git",
@@ -25,11 +26,22 @@
   },
   "homepage": "https://github.com/geoalexidis/cartql-client#readme",
   "devDependencies": {
-    "genql-cli": "^1.1.28",
-    "lodash": "^4.17.20"
+    "genql-cli": "^2.0.3",
+    "lodash": "^4.17.20",
+    "patch-package": "^8.0.1"
   },
   "dependencies": {
-    "genql-runtime": "^1.1.28",
-    "graphql": "^15.3.0"
+    "genql-runtime": "^2.0.3",
+    "graphql": "^15.3.0",
+    "graphql-query-batcher": "^1.0.1"
+  },
+  "overrides": {
+    "@graphql-tools/graphql-file-loader": "^8.1.20",
+    "@graphql-tools/load": "^8.1.17",
+    "@graphql-tools/merge": "^9.2.4",
+    "@graphql-tools/schema": "^10.1.1",
+    "@graphql-tools/utils": "^12.0.1",
+    "glob": "^14.0.6",
+    "rimraf": "^6.1.4"
   }
 }

@@ -3,10 +3,10 @@ import {FieldsSelection,Observable} from 'genql-runtime'
 export type Scalars = {
     ID: string,
     String: string,
-    Int: number,
-    Date: any,
     Boolean: boolean,
+    Date: any,
     Upload: any,
+    Int: number,
 }
 
 export interface Query {
