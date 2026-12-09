@@ -5,6 +5,12 @@
 
 Simple typed [cartql](https://cartql.com/) client created wit the help of https://genql.now.sh/
 
+## GenQL CLI compatibility patch
+
+`npm install` applies `patches/genql-cli+2.0.3.patch` through the `postinstall` script. It updates GenQL CLI's output-directory cleanup to use Rimraf 6's promise API; the patch is needed because the audit overrides install the patched Rimraf version, whose API is incompatible with the callback-based call in GenQL CLI 2.0.3.
+
+Remove the patch when the selected `genql-cli` release handles cleanup using Rimraf's promise API (or no longer uses the incompatible callback API). Before removing it, inspect the installed/upstream cleanup helper and confirm the resolved Rimraf version still satisfies the security fix. Then delete the patch; if no patches remain, also remove `patch-package` and its `postinstall` script. Verify with a clean `npm install`, `npm audit`, and `npm run build`.
+
 ## Examples get and mutate
 
 ```javascript

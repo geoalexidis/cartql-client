@@ -1,0 +1,24 @@
+diff --git a/node_modules/genql-cli/dist/helpers/files.js b/node_modules/genql-cli/dist/helpers/files.js
+index 70fc207..27baaa9 100644
+--- a/node_modules/genql-cli/dist/helpers/files.js
++++ b/node_modules/genql-cli/dist/helpers/files.js
+@@ -16,17 +16,10 @@ exports.readFilesAndConcat = exports.writeFileToPath = exports.readFileFromPath
+ const fs_1 = require("fs");
+ const mkdirp_1 = __importDefault(require("mkdirp"));
+ const path_1 = require("path");
+-const rimraf_1 = __importDefault(require("rimraf"));
++const rimraf_1 = require("rimraf");
+ exports.ensurePath = (path, clear = false) => __awaiter(void 0, void 0, void 0, function* () {
+     if (clear)
+-        yield new Promise((rs, rj) => {
+-            rimraf_1.default(path_1.resolve(...path), (err) => {
+-                if (err)
+-                    rj(err);
+-                else
+-                    rs();
+-            });
+-        });
++        yield rimraf_1.rimraf(path_1.resolve(...path));
+     yield new Promise((rs, rj) => {
+         mkdirp_1.default(path_1.resolve(...path), (err) => {
+             if (err)
